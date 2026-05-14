@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sanaa ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --soft-rose: #ffe4e9;
+            --deep-red: #d63031;
+            --text-dark: #2d3436;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fff5f7;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle, #fff5f7 0%, #ffe4e9 100%);
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            opacity: 0.6;
+            animation: float 15s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Layout Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border: 2px solid var(--soft-rose);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header-image {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 183, 197, 0.4);
+            margin-bottom: 30px;
+        }
+
+        /* Timer Styling */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .timer-item { background: #fff5f7; padding: 15px; border-radius: 15px; border: 1px solid var(--soft-rose); }
+        .timer-value { display: block; font-size: 2.2rem; font-weight: 700; color: var(--deep-red); }
+
+        /* Gallery Styling */
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .photo-frame { background: white; padding: 10px; border-radius: 15px; border: 1px solid var(--soft-rose); transition: 0.3s; }
+        .photo-frame img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; }
+
+        /* Wheel Styling */
+        .wheel-container { position: relative; width: 320px; height: 320px; margin: 20px auto; }
+        #wheel { border-radius: 50%; border: 5px solid var(--soft-rose); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 25px; color: var(--deep-red); z-index: 10; }
+        #spin-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; border: none; background: var(--deep-red); color: white; font-weight: bold; cursor: pointer; z-index: 5; }
+
+        /* Envelope / Message Section */
+        .envelope-container { cursor: pointer; transition: transform 0.3s; margin: 20px 0; }
+        .envelope-container:hover { transform: scale(1.1) rotate(-3deg); }
+        .envelope-icon { font-size: 100px; color: var(--primary-pink); filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+        
+        .modal {
+            display: none; position: fixed; z-index: 100; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px); justify-content: center; align-items: center; padding: 20px;
+        }
+
+        .letter-content {
+            background: #fff; padding: 40px; border-radius: 5px; max-width: 700px; width: 100%;
+            max-height: 85vh; overflow-y: auto; position: relative; text-align: left;
+            line-height: 1.8; border-top: 40px solid var(--primary-pink);
+        }
+
+        /* Final Confetti Button */
+        .confetti-btn {
+            padding: 15px 40px; font-size: 1.2rem; font-weight: bold;
+            background: #d1d1d1; color: black; border: 2px solid black;
+            border-radius: 50px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 4px 0px #000;
+        }
+        .confetti-btn:active { transform: translateY(4px); box-shadow: none; }
+
+        .spinner { width: 40px; height: 40px; border: 4px solid var(--soft-rose); border-top: 4px solid var(--deep-red); border-radius: 50%; margin: 20px auto; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsContainer"></div>
+    <audio id="bg-music" loop autoplay><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <section>
+        <img src="image_e6a25d.png" alt="Welcome, click anywhere to hear the music" class="header-image">
+        <h1 style="font-size: 3.5rem; margin: 10px 0;">Mai tera.. 🌹</h1>
+        <p style="max-width: 650px; font-size: 1.2rem;">Today the calendar says its 13th May but I see it as "Mai tera" i.e. I'm all yours babe.❤️It’s not about being 'owned'; it’s about choosing to belong to the same story.</p>
+    </section>
+
+    <section>
+        <div class="card">
+            <h2>Time Physically Apart ✈️</h2>
+            <div class="timer-grid">
+                <div class="timer-item"><span class="timer-value" id="days">0</span><span>Days</span></div>
+                <div class="timer-item"><span class="timer-value" id="hours">0</span><span>Hours</span></div>
+                <div class="timer-item"><span class="timer-value" id="mins">0</span><span>Mins</span></div>
+                <div class="timer-item"><span class="timer-value" id="secs">0</span><span>Secs</span></div>
+            </div>
+            <p style="font-style: italic;">Miles Apart, Minutes Counted!
+ Tracking every moment until we are together.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="card">
+            <h2>Our Story in Data 📊</h2>
+            <img src="sanaa_analysis.png" alt="Analysis" style="width:100%; border-radius:15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+            <div style="text-align: left; margin-top: 25px; padding: 20px; background: #fff9fa; border-left: 4px solid var(--primary-pink);">
+                <b>The Deep Analysis:</b> Sanaa, I analyzed all our chats from day 1 till today, and these are the results. Every peak in these charts represents the moments we stayed connected throughout this journey.I ran the numbers on our history. From the first 'hi' to the 2 AM talks, the frequency and consistency prove one thing: we’re pretty much inseparable, even with a 12.5-hour time difference.
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="card">
+            <h2>Captured Moments 📸</h2>
+            <div class="photo-grid">
+                <div class="photo-frame"><img src="photo1.jpeg"><p>BEST PIC</p></div>
+                <div class="photo-frame"><img src="photo3.jpg"><p>US ❤️</p></div>
+                <div class="photo-frame"><img src="photo4.jpg"><p>CUTEST</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="card">
+            <h2>Next Time We Meet... 🏠</h2>
+            <div class="wheel-container">
+                <div class="pointer">▼</div>
+                <canvas id="wheel" width="320" height="320"></canvas>
+                <button id="spin-btn">SPIN</button>
+            </div>
+            <div id="wheel-result" style="font-weight: 700; color: var(--deep-red); margin-top: 10px;"></div>
+            <div id="wheel-final-msg" style="margin-top: 25px; font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--deep-red); opacity: 0; transition: 1s;">
+                "I hope its not swimming pls ugh. Also dw we will do all these things and much more!"
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="card">
+            <h2>Compatibility Calculator ❤️</h2>
+            <div style="display: flex; justify-content: center; gap: 15px; align-items: center; margin: 25px 0;">
+                <input type="text" value="Himanshu" disabled style="background: #f0f0f0; border: 1px solid #ccc; padding: 12px; border-radius: 10px; text-align: center;">
+                <span>+</span>
+                <input type="text" id="her-name" placeholder="Pls enter your name" style="padding: 12px; border-radius: 10px; border: 2px solid var(--primary-pink); text-align: center;">
+            </div>
+            <button id="calc-btn" style="padding: 12px 30px; background: var(--deep-red); color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: bold;">Calculate</button>
+            
+            <div id="loading-area" style="display: none; margin-top: 20px;">
+                <div class="spinner"></div>
+                <p id="loading-text" style="font-style: italic; color: #636e72;"></p>
+            </div>
+
+            <div id="comp-result" style="display: none; margin-top: 20px;">
+                <h1 style="color: var(--deep-red); font-size: 4rem; margin: 0;">99.9%</h1>
+                <p><b>Soulmate Connection Detected.</b> Almost perfect. That 0.1% deduction is for all the times you corrected my Marathi pronunciation when I was clearly right and ragebaiting. Just kidding—it’s 100%.Scroll down for your letter... 😘</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="final-letter">
+        <div class="card">
+            <h2>A Message For You 💌</h2>
+            <div class="envelope-container" onclick="openLetter()">
+                <div class="envelope-icon">✉️</div>
+                <p style="font-weight: 600; margin-top: 10px;">Click to open your letter</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="card" style="border: none; background: transparent; box-shadow: none;">
+            <button class="confetti-btn" id="love-btn" onclick="burstConfetti()">Keep clicking here if you love me too!</button>
+        </div>
+    </section>
+
+    <div id="letterModal" class="modal">
+        <span style="position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: white;" onclick="closeLetter()">&times;</span>
+        <div class="letter-content">
+            <p><b>To My Favorite Person,</b></p>
+            <p>It’s been a bit of a whirlwind lately, hasn't it? My heart is still adjusting to the fact that I can’t just find you on campus or walk with you on JM and FC. I miss the little things the most..the way you’d patiently teach me Marathi, and that look you’d give me when you had to correct my pronunciation for the hundredth time. I’d get it wrong just to hear you say it right.</p>
+            <p>I mean bagh na how we used to be just a few minutes apart, and now we’re separated by oceans and time zones. Whether you’re baking in your kitchen in Seattle or we’re grabbing coffee back home, you’re still the person I want to share every little victory with.</p>
+            <p>I’m so incredibly proud of you for taking this leap. Go kill it at your new uni, make amazing friends... just save a little room in your heart for the guy back in Pune counting down the days.</p>
+            <p>I’m always in your corner, no matter the distance.</p>
+            <div style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--deep-red); margin-top: 20px;">I love you, Sanaa!</div>
+            <p style="margin-top: 20px; font-style: italic;">Tell me tula hi website avadali ka??</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function openLetter() { document.getElementById('letterModal').style.display = 'flex'; }
+        function closeLetter() { document.getElementById('letterModal').style.display = 'none'; }
+
+        // Beautiful Heart Confetti Explosion
+        function burstConfetti() {
+            const count = 150;
+            const defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio),
+                    shapes: ['heart'],
+                    colors: ['#ffb7c5', '#d63031', '#fd79a8'],
+                    scalar: 2 // Makes the hearts bigger and cuter
+                });
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.5 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        // Background Floating Hearts
+        const heartBox = document.getElementById('heartsContainer');
+        for (let i = 0; i < 20; i++) {
+            const h = document.createElement('div'); h.className = 'heart'; h.innerText = '❤️';
+            h.style.left = Math.random() * 100 + 'vw'; h.style.animationDelay = Math.random() * 15 + 's';
+            heartBox.appendChild(h);
+        }
+
+        // Timer
+        const startTimestamp = new Date("March 11, 2026 15:00:00").getTime();
+        setInterval(() => {
+            const diff = new Date().getTime() - startTimestamp;
+            document.getElementById('days').innerText = Math.floor(diff / 86400000);
+            document.getElementById('hours').innerText = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById('mins').innerText = Math.floor((diff % 3600000) / 60000);
+            document.getElementById('secs').innerText = Math.floor((diff % 60000) / 1000);
+        }, 1000);
+
+        // Wheel
+        const canvas = document.getElementById('wheel');
+        const ctx = canvas.getContext('2d');
+        const acts = ["Swimming", " Cafe date📍", "Movie Night 🍿", "Dinner 🍽️", " Drunk together", " Bowling", "Sunset 🌅", "8 ball pool "];
+        const colors = ["#ffb7c5", "#fab1a0", "#ff7675", "#fd79a8", "#ffb7c5", "#fab1a0", "#ff7675", "#fd79a8"];
+        
+        function drawWheel() {
+            const step = (2 * Math.PI) / acts.length;
+            acts.forEach((text, i) => {
+                ctx.beginPath(); ctx.fillStyle = colors[i]; ctx.moveTo(160, 160);
+                ctx.arc(160, 160, 160, i * step, (i + 1) * step); ctx.fill();
+                ctx.save(); ctx.translate(160, 160); ctx.rotate(i * step + step/2);
+                ctx.textAlign = "right"; ctx.fillStyle = "white"; ctx.font = "bold 12px Poppins";
+                ctx.fillText(text, 150, 5); ctx.restore();
+            });
+        }
+        drawWheel();
+
+        let rot = 0;
+        document.getElementById('calc-btn').addEventListener('click', function() {
+    const inputName = document.getElementById('her-name').value.toLowerCase().trim();
+    
+    if (inputName !== "sanaa" && inputName !== "sana") {
+        // 1. If the name is WRONG:
+        alert("Access Denied. Error 403: You aren't my girl. Go away! 😤");
+        return ; // No other code exists here, so nothing happens.
+    } 
+    else {
+        // 2. If the name is RIGHT:
+        // Everything inside these curly braces ONLY happens for Sanaa
+        document.getElementById('calc-btn').style.display = 'none';
+        document.getElementById('loading-area').style.display = 'block';
+        
+        let i = 0;
+        const interval = setInterval(() => {
+            if (i < statuses.length) { 
+                document.getElementById('loading-text').innerText = statuses[i++]; 
+            } else { 
+                clearInterval(interval); 
+                document.getElementById('loading-area').style.display = 'none'; 
+                document.getElementById('comp-result').style.display = 'block'; 
+            }
+        }, 1000);
+    }
+});
+        // Calculator
+        const statuses = ["Analyzing braincells...", "Checking joke tolerance...", "Measuring distance resonance...", "Analysing emoji usage patterns...", " Analysing meme sense of humor..." , " Calculating ice-cream flavor synergy...","Finalizing encryption..."];
+        document.getElementById('calc-btn').addEventListener('click', () => {
+            if(!document.getElementById('her-name').value) return alert("Enter your name!");
+            document.getElementById('calc-btn').style.display = 'none';
+            document.getElementById('loading-area').style.display = 'block';
+            let i = 0;
+            const interval = setInterval(() => {
+                if(i < statuses.length) { document.getElementById('loading-text').innerText = statuses[i++]; }
+                else { clearInterval(interval); document.getElementById('loading-area').style.display = 'none'; document.getElementById('comp-result').style.display = 'block'; }
+            }, 800);
+        });
+
+        // Autoplay Logic: Since browsers block instant autoplay, we start it on first interaction
+        document.body.addEventListener('click', () => { 
+            const music = document.getElementById('bg-music');
+            music.play(); 
+        }, { once: true });
+    </script>
+</body>
+</html>
