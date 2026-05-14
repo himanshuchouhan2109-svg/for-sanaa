@@ -301,6 +301,22 @@
             });
         }
         drawWheel();
+        let currentRotation = 0;
+
+document.getElementById('spin-btn').addEventListener('click', () => {
+    // 1. Add a large random degree (at least 5 full circles + extra)
+    currentRotation += Math.floor(Math.random() * 3600) + 1800;
+    
+    // 2. Rotate the canvas using CSS
+    canvas.style.transition = "transform 4s cubic-bezier(0.1, 1, 0.1, 1)";
+    canvas.style.transform = `rotate(${currentRotation}deg)`;
+    
+    // 3. Show the final message after 4.5 seconds (when it stops)
+    setTimeout(() => { 
+        document.getElementById('wheel-final-msg').style.opacity = "1";
+        document.getElementById('wheel-result').innerText = "Choice: All of them! ❤️";
+    }, 4500);
+});
 
         let rot = 0;
         document.getElementById('calc-btn').addEventListener('click', function() {
